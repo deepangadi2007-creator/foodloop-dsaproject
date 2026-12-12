@@ -31,11 +31,12 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-     - name: Build FoodLoop
-  run: npm run build -- --base=/foodloop-dsaproject/
-  env:
-    VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
-    VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+      - name: Build FoodLoop
+        run: npm run build -- --base=/foodloop-dsaproject/
+        env:
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+
       - name: Upload build
         uses: actions/upload-pages-artifact@v3
         with:
